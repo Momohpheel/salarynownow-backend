@@ -43,6 +43,7 @@ use Laravel\Sanctum\HasApiTokens;
     'pfa_name',
     'rsa_pin',
     'is_active',
+    'is_approved',
     'payroll_settlement_delay_enabled',
     'pension_employee_rate',
     'pension_employer_rate',
