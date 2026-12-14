@@ -36,6 +36,13 @@ class ProcessPayroll extends Command
 
     public function handle()
     {
+        // ===== PAYROLL-PAYMENTS-DISABLED =====
+        // Scheduled payroll disbursement is temporarily disabled.
+        // To re-enable, comment out or delete the `return` line directly below.
+        $this->warn('Payroll disbursement is temporarily disabled. Skipping.');
+        return self::SUCCESS;
+        // ===== END PAYROLL-PAYMENTS-DISABLED =====
+
         $this->info('Checking for payrolls to disburse...');
         $bankCodeLookup = $this->buildBankCodeLookup();
 

@@ -415,6 +415,12 @@ class PayrollController extends Controller
 
     public function store(Request $request, ?User $actingUser = null)
     {
+        // ===== PAYROLL-PAYMENTS-DISABLED =====
+        // Payroll payments are temporarily disabled for all employers.
+        // To re-enable, comment out or delete the `return` line directly below.
+        return $this->sendError('Payroll payments are temporarily disabled. Please try again later.', null, 503);
+        // ===== END PAYROLL-PAYMENTS-DISABLED =====
+
         $request->validate([
             'period_start' => 'required|date',
             'period_end' => 'required|date',
@@ -1350,6 +1356,12 @@ class PayrollController extends Controller
      */
     public function approve(Request $request, $id)
     {
+        // ===== PAYROLL-PAYMENTS-DISABLED =====
+        // Payroll approval/disbursement is temporarily disabled for all employers.
+        // To re-enable, comment out or delete the `return` line directly below.
+        return $this->sendError('Payroll payments are temporarily disabled. Please try again later.', null, 503);
+        // ===== END PAYROLL-PAYMENTS-DISABLED =====
+
         $scope = $this->resolveBusinessScope($request, $request->user());
         $actor = $request->user();
 
